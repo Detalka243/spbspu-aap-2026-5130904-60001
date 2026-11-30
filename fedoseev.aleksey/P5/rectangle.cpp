@@ -2,9 +2,7 @@
 #include <stdexcept>
 
 fedoseev::Rectangle::Rectangle(const point_t& center, double width, double height):
-  rect_.width(width),
-  rect_.height(height),
-  rect_.pos(center)
+  rect_{wigth, height, center}
 {
   if (width < 0 || height < 0)
   {

@@ -1,5 +1,6 @@
 #ifndef XQUARE_HPP
 #define XQUARE_HPP
+#include "shape.hpp"
 
 namespace fedoseev
 {

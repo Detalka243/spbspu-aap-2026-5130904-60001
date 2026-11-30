@@ -11,7 +11,7 @@ fedoseev::Rubber::Rubber(const point_t& innerCenter, double innerRadius,
 {
   double dx = outerCenter_.x - innerCenter_.x;
   double dy = outerCenter_.y - innerCenter_.y;
-  if (outerRadius_ < innerRadius_ * std::sqrt(dx * dx + dy * dy))
+  if (outerRadius_ < innerRadius_ + std::sqrt(dx * dx + dy * dy))
   {
     throw std::invalid_argument("");
   }
@@ -21,12 +21,12 @@ double fedoseev::Rubber::getArea() const
   const double pi = 3.1415;
   return pi * (outerRadius_ * outerRadius_ - innerRadius_ * innerRadius_);
 }
-rectangle_t fedoseev::Rubber::getFrameRect() const
+fedoseev::rectangle_t fedoseev::Rubber::getFrameRect() const
 {
-  rectangle_t temp{outerRadius_, outerRadius_, innerCenter_};
+  fedoseev::rectangle_t temp{outerRadius_ * 2, outerRadius_ * 2, outerCenter_};
   return temp;
 }
-void fedoseev::Rubber::move(const point& point) const
+void fedoseev::Rubber::move(const point_t& point)
 {
   double dx = outerCenter_.x - innerCenter_.x;
   double dy = outerCenter_.y - innerCenter_.y;
@@ -43,10 +43,12 @@ void fedoseev::Rubber::move(double dx, double dy)
 }
 void fedoseev::Rubber::scale(double factor)
 {
-  if (factor < 0)
+  if (!(factor >= 0))
   {
     throw std::invalid_argument("");
   }
   innerRadius_ *= factor;
   outerRadius_ *= factor;
+  outerCenter_.x = innerCenter_.x + (outerCenter_.x - innerCenter_.x) * factor;
+  outerCenter_.y = innerCenter_.y + (outerCenter_.y - innerCenter_.y) * factor;
 }

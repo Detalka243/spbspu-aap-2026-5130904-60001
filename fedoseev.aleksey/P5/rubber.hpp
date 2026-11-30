@@ -1,5 +1,6 @@
 #ifndef RUBBER_HPP
 #define RUBBER_HPP
+#include "shape.hpp"
 
 namespace fedoseev
 {
