@@ -2,11 +2,11 @@
 #include <stdexcept>
 
 fedoseev::Rectangle::Rectangle(const point_t& center, double width, double height):
-  rect_{wigth, height, center}
+  rect_{width, height, center}
 {
-  if (width < 0 || height < 0)
+  if (!(width >= 0) || !(height >= 0))
   {
-    throw std::invalid_argument("");
+    throw std::invalid_argument("Invalid parameters for Rectangle");
   }
 }
 
@@ -33,8 +33,9 @@ void fedoseev::Rectangle::move(double dx, double dy)
 
 void fedoseev::Rectangle::scale(double factor)
 {
-  if (factor < 0) {
-    throw std::invalid_argument("");
+  if (!(factor >= 0))
+  {
+    throw std::invalid_argument("Rectangle: invalid scale factor");
   }
   rect_.width *= factor;
   rect_.height *= factor;

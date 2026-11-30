@@ -11,9 +11,10 @@ fedoseev::Rubber::Rubber(const point_t& innerCenter, double innerRadius,
 {
   double dx = outerCenter_.x - innerCenter_.x;
   double dy = outerCenter_.y - innerCenter_.y;
-  if (outerRadius_ < innerRadius_ + std::sqrt(dx * dx + dy * dy))
+  const double distance = std::sqrt(dx * dx + dy * dy);
+  if (!(innerRadius > 0.0) || !(distance > 0.0) || !(distance + innerRadius < outerRadius))
   {
-    throw std::invalid_argument("");
+    throw std::invalid_argument("Rubber: invalid circles");
   }
 }
 double fedoseev::Rubber::getArea() const
@@ -43,9 +44,9 @@ void fedoseev::Rubber::move(double dx, double dy)
 }
 void fedoseev::Rubber::scale(double factor)
 {
-  if (!(factor >= 0))
+  if (!(factor > 0))
   {
-    throw std::invalid_argument("");
+    throw std::invalid_argument("Rubber: invalid scale factor");
   }
   innerRadius_ *= factor;
   outerRadius_ *= factor;

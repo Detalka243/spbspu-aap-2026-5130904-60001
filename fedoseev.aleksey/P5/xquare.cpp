@@ -6,9 +6,9 @@ fedoseev::Xquare::Xquare(const point_t& center, double side):
   center_(center),
   side_(side)
 {
-  if (side < 0)
+  if (!(side >= 0))
   {
-    throw std::invalid_argument("");
+    throw std::invalid_argument("Xquare: invalid parameters");
   }
 }
 double fedoseev::Xquare::getArea() const
@@ -34,7 +34,7 @@ void fedoseev::Xquare::scale(double factor)
 {
   if (!(factor >= 0))
   {
-    throw std::invalid_argument("");
+    throw std::invalid_argument("Xquare: invalid scale factor");
   }
   side_ *= factor;
 }
