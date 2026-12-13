@@ -2,7 +2,8 @@
 #include <stdexcept>
 #include <cmath>
 
-fedoseev::Rubber::Rubber(const point_t& inner_center, double inner_radius, const point_t& outer_center, double outer_radius):
+fedoseev::Rubber::Rubber(
+    const point_t& inner_center, double inner_radius, const point_t& outer_center, double outer_radius):
   inner_center_(inner_center),
   inner_radius_(inner_radius),
   outer_center_(outer_center),
