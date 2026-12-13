@@ -128,9 +128,9 @@ int main(int argc, char* argv[])
     dynamic = matrix;
   }
 
-  for (int i = 0; i < rows; ++i)
+  for (size_t i = 0; i < rows; ++i)
   {
-    for (int j = 0; j < cols; ++j)
+    for (size_t j = 0; j < cols; ++j)
     {
       int value = 0;
       if (!(fin >> value))
