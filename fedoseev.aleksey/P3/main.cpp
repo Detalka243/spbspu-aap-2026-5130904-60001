@@ -3,7 +3,7 @@
 #include <cstdlib>
 namespace fedoseev
 {
-  void processMatrix(int * matrix, size_t rows, size_t cols)
+  void processMatrix(int* matrix, size_t rows, size_t cols)
   {
     int k = 1;
     size_t top = 0;
@@ -44,7 +44,7 @@ namespace fedoseev
       }
     }
   }
-  bool checkLowerTriangular(const int * matrix, size_t rows, size_t cols)
+  bool checkLowerTriangular(const int* matrix, size_t rows, size_t cols)
   {
     for (size_t i = 0; i < rows; ++i)
     {
@@ -84,7 +84,9 @@ int main(int argc, char* argv[])
       std::cerr << "First parameter is out of range\n";
       return 1;
     }
-  } catch (...) {
+  }
+  catch (...)
+  {
     std::cerr << "First parametr is not a number\n";
     return 1;
   }
@@ -98,14 +100,16 @@ int main(int argc, char* argv[])
   size_t rows = 0;
   size_t cols = 0;
 
-  if (!(fin >> rows >> cols)) {
+  if (!(fin >> rows >> cols))
+  {
     std::cerr << "Cannot read file\n";
     return 2;
   }
   if (rows == 0 || cols == 0)
   {
     std::ofstream fout(argv[3]);
-    if (!fout.is_open()) {
+    if (!fout.is_open())
+    {
       std::cerr << "Cannot open output file\n";
       return 2;
     }
@@ -113,17 +117,20 @@ int main(int argc, char* argv[])
     return 0;
   }
 
-  int * matrix = nullptr;
-  int * dynamic = nullptr;
-  int fixedMatrix[maxSize] = {};
+  int* matrix = nullptr;
+  int* dynamic = nullptr;
+  int fixed_matrix[maxSize] = {};
   if (num == 1)
   {
     if (rows * cols > maxSize)
     {
       std::cerr << "Matrix is too large\n";
+      return 2;
     }
-    matrix = fixedMatrix;
-  } else {
+    matrix = fixed_matrix;
+  }
+  else
+  {
     matrix = new int[rows * cols];
     dynamic = matrix;
   }
@@ -136,7 +143,7 @@ int main(int argc, char* argv[])
       if (!(fin >> value))
       {
         std::cerr << "Invalid input\n";
-        delete [] dynamic;
+        delete[] dynamic;
         return 2;
       }
       matrix[i * cols + j] = value;
@@ -144,19 +151,20 @@ int main(int argc, char* argv[])
   }
 
   fin.close();
-  bool isLower = checkLowerTriangular(matrix, rows, cols);
+  const bool is_lower = checkLowerTriangular(matrix, rows, cols);
   processMatrix(matrix, rows, cols);
 
   std::ofstream fout(argv[3]);
-  if (!fout.is_open()) {
+  if (!fout.is_open())
+  {
     std::cerr << "Cannot open output file\n";
-    delete [] dynamic;
+    delete[] dynamic;
     return 2;
   }
 
   fout << rows << " " << cols << " ";
   std::cout << std::boolalpha;
-  std::cout << isLower << "\n";
+  std::cout << is_lower << "\n";
   std::cout << std::noboolalpha;
 
   std::cout << matrix[0];
@@ -169,5 +177,5 @@ int main(int argc, char* argv[])
   fout << "\n";
   std::cout << "\n";
   fout.close();
-  delete [] dynamic;
+  delete[] dynamic;
 }
