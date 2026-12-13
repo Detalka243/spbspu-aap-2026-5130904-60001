@@ -12,12 +12,12 @@ namespace
 {
   double getTotalArea(const fedoseev::Shape* const* shapes, size_t count)
   {
-    double totalArea = 0;
+    double total_area = 0;
     for (size_t i = 0; i < count; ++i)
     {
-      totalArea += shapes[i]->getArea();
+      total_area += shapes[i]->getArea();
     }
-    return totalArea;
+    return total_area;
   }
   fedoseev::rectangle_t getTotalFrameRect(const fedoseev::Shape* const* shapes, size_t count)
   {
@@ -58,8 +58,7 @@ namespace
     printFrame(out, getTotalFrameRect(shapes, count));
   }
 
-  void izotropicScale(fedoseev::Shape* const* shapes, size_t count,
-      const fedoseev::point_t& center, double factor)
+  void izotropicScale(fedoseev::Shape* const* shapes, size_t count, const fedoseev::point_t& center, double factor)
   {
     for (size_t i = 0; i < count; ++i)
     {
@@ -74,17 +73,20 @@ namespace
 }
 int main()
 {
-  int exitResult = 0;
+  int exit_result = 0;
 
   const size_t shapesCount = 3;
 
   fedoseev::Shape* shapes[shapesCount] = {nullptr, nullptr, nullptr};
-
+  const double rect_width = 4.0;
+  const double rect_height = 5.0;
+  const double square_side = 3.0;
+  const double outer_radius = 3.0;
   try
   {
-    shapes[0] = new fedoseev::Rectangle({0.0, 0.0}, 4.0, 5.0);
-    shapes[1] = new fedoseev::Xquare({1.0, 1.0}, 3.0);
-    shapes[2] = new fedoseev::Rubber({-1.0, -1.0}, 1.0, {0.0, 0.0}, 3.0);
+    shapes[0] = new fedoseev::Rectangle({0.0, 0.0}, rect_width, rect_height);
+    shapes[1] = new fedoseev::Xquare({1.0, 1.0}, square_side);
+    shapes[2] = new fedoseev::Rubber({-1.0, -1.0}, 1.0, {0.0, 0.0}, outer_radius);
 
     std::cout << "Before scale:\n";
     printInfo(std::cout, shapes, shapesCount);
@@ -95,7 +97,7 @@ int main()
     if (!std::cin || !(factor > 0.0))
     {
       std::cerr << "Invalid scale parameters\n";
-      exitResult = 1;
+      exit_result = 1;
     }
     else
     {
@@ -103,14 +105,15 @@ int main()
       std::cout << "After scale:\n";
       printInfo(std::cout, shapes, shapesCount);
     }
-  } catch (...)
+  }
+  catch (...)
   {
-    exitResult = 2;
+    exit_result = 2;
   }
 
   for (size_t i = 0; i < shapesCount; ++i)
   {
     delete shapes[i];
   }
-  return exitResult;
+  return exit_result;
 }

@@ -4,7 +4,8 @@
 
 namespace fedoseev
 {
-  class Xquare: public Shape {
+  class Xquare: public Shape
+  {
   public:
     Xquare(const point_t& center, double side);
     double getArea() const override;
