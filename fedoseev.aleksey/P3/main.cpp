@@ -1,7 +1,7 @@
 #include <iostream>
 #include <fstream>
 #include <cstdlib>
-namespace fedoseev 
+namespace fedoseev
 {
   void processMatrix(int * matrix, size_t rows, size_t cols)
   {
@@ -12,19 +12,19 @@ namespace fedoseev
     size_t right = cols - 1;
     while (top <= bottom && left <= right)
     {
-      for (size_t i = bottom; i > top; --i) 
+      for (size_t i = bottom; i > top; --i)
       {
         matrix[i * cols + left] -= k;
         ++k;
       }
       ++left;
-      for (size_t i = left; i <= right; ++i) 
+      for (size_t i = left; i <= right; ++i)
       {
         matrix[top * cols + i] -= k;
         ++k;
       }
       ++top;
-      if (top <= bottom) 
+      if (top <= bottom)
       {
         for (size_t i = top; i <= bottom; ++i)
         {
@@ -48,12 +48,12 @@ namespace fedoseev
   {
     for (size_t i = 0; i < rows; ++i)
     {
-      for (size_t j = i + 1; j < cols; ++j) 
+      for (size_t j = i + 1; j < cols; ++j)
       {
-        if (matrix[i * cols + j] != 0) 
+        if (matrix[i * cols + j] != 0)
         {
           return false;
-        } 
+        }
       }
     }
     return true;
@@ -64,7 +64,7 @@ int main(int argc, char* argv[])
 {
   using namespace fedoseev;
   const size_t maxSize = 10000;
-  if (argc < 4) 
+  if (argc < 4)
   {
     std::cerr << "Not enough arguments\n";
     return 1;
@@ -79,17 +79,17 @@ int main(int argc, char* argv[])
   try
   {
     num = std::strtol(argv[1], nullptr, 10);
-    if (num > 2 || num < 1) 
+    if (num > 2 || num < 1)
     {
       std::cerr << "First parameter is out of range\n";
       return 1;
-    } 
+    }
   } catch (...) {
     std::cerr << "First parametr is not a number\n";
     return 1;
   }
   std::ifstream fin(argv[2]);
-  if (!fin.is_open()) 
+  if (!fin.is_open())
   {
     std::cerr << "Cannot open input file\n";
     return 2;
@@ -97,12 +97,12 @@ int main(int argc, char* argv[])
 
   size_t rows = 0;
   size_t cols = 0;
-  
+
   if (!(fin >> rows >> cols)) {
     std::cerr << "Cannot read file\n";
     return 2;
   }
-  if (rows == 0 || cols == 0) 
+  if (rows == 0 || cols == 0)
   {
     std::ofstream fout(argv[3]);
     if (!fout.is_open()) {
@@ -116,9 +116,9 @@ int main(int argc, char* argv[])
   int * matrix = nullptr;
   int * dynamic = nullptr;
   int fixedMatrix[maxSize] = {};
-  if (num == 1) 
+  if (num == 1)
   {
-    if (rows * cols > maxSize) 
+    if (rows * cols > maxSize)
     {
       std::cerr << "Matrix is too large\n";
     }
@@ -128,12 +128,12 @@ int main(int argc, char* argv[])
     dynamic = matrix;
   }
 
-  for (int i = 0; i < rows; ++i) 
+  for (int i = 0; i < rows; ++i)
   {
-    for (int j = 0; j < cols; ++j) 
+    for (int j = 0; j < cols; ++j)
     {
       int value = 0;
-      if (!(fin >> value)) 
+      if (!(fin >> value))
       {
         std::cerr << "Invalid input\n";
         delete [] dynamic;
