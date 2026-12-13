@@ -77,31 +77,28 @@ namespace fedoseev
         result[index] = str2[i];
         ++index;
       }
-      std::cout << index << "\n";
       ++i;
     }
     result[index] = '\0';
-    std::cout << index << "\n";
   }
 
   void shr_sym(const char* str, char* result)
   {
-    const size_t number_char = 26;
     size_t index = 0;
-    for (size_t i = 0; i < number_char; ++i)
+    for (char letter = 'a'; letter <= 'z'; ++letter)
     {
-      int found = 0;
+      bool found = false;
       for (size_t j = 0; str[j] != '\0'; ++j)
       {
-        if (('a' + i == str[j]) || ('A' + i == str[j]))
+        if (std::tolower(static_cast< unsigned char >(str[j])) == letter)
         {
-          found = 1;
-          break;
+        found = true;
+        break;
         }
       }
-      if (found == 0)
+      if (!found)
       {
-        result[index] = 'a' + i;
+        result[index] = letter;
         ++index;
       }
     }
@@ -111,6 +108,7 @@ namespace fedoseev
 
 int main()
 {
+  const size_t alphabet_size = 26;
   size_t length1 = 0;
   char* str1 = fedoseev::read_line(&length1);
   if (!str1)
@@ -132,7 +130,7 @@ int main()
   std::cout << "UNI-TWO: " << result1 << "\n";
   free(result1);
 
-  char result2[27];
+  char result2[alphabet_size + 1];
   fedoseev::shr_sym(str1, result2);
   std::cout << "SHR-SYM: " << result2 << "\n";
 
