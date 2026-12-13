@@ -1,23 +1,21 @@
-#ifndef RUBBER_HPP
-#define RUBBER_HPP
+#ifndef RECTANGLE_HPP
+#define RECTANGLE_HPP
 #include "shape.hpp"
 
 namespace fedoseev
 {
-  class Rubber: public Shape
+  class Rectangle: public Shape
   {
   public:
-    Rubber(const point_t& inner_center, double inner_radius, const point_t& outer_center, double outer_radius);
+    Rectangle(const point_t& center, double width, double height);
+    Shape* clone() const override;
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t& point) override;
     void move(double dx, double dy) override;
     void scale(double factor) override;
   private:
-    point_t inner_center_;
-    double inner_radius_;
-    point_t outer_center_;
-    double outer_radius_;
+    rectangle_t rect_;
   };
 }
 #endif

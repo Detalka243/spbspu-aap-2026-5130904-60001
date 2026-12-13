@@ -8,6 +8,7 @@ namespace fedoseev
   {
   public:
     Xquare(const point_t& center, double side);
+    Shape* clone() const override;
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t& point) override;
