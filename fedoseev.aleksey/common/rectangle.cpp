@@ -9,7 +9,10 @@ fedoseev::Rectangle::Rectangle(const point_t& center, double width, double heigh
     throw std::invalid_argument("Invalid parameters for Rectangle");
   }
 }
-
+fedoseev::Shape* fedoseev::Rectangle::clone() const
+{
+  return new Rectangle(*this);
+}
 double fedoseev::Rectangle::getArea() const
 {
   return rect_.width * rect_.height;

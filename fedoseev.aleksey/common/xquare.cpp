@@ -11,6 +11,10 @@ fedoseev::Xquare::Xquare(const point_t& center, double side):
     throw std::invalid_argument("Xquare: invalid parameters");
   }
 }
+fedoseev::Shape* fedoseev::Xquare::clone() const
+{
+  return new Xquare(*this);
+}
 double fedoseev::Xquare::getArea() const
 {
   return side_ * side_;

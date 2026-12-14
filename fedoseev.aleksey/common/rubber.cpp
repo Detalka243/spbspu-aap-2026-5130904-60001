@@ -17,6 +17,10 @@ fedoseev::Rubber::Rubber(
     throw std::invalid_argument("Rubber: invalid circles");
   }
 }
+fedoseev::Shape* fedoseev::Rubber::clone() const
+{
+  return new Rubber(*this);
+}
 double fedoseev::Rubber::getArea() const
 {
   const double pi = 3.1415;
