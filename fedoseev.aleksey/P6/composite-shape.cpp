@@ -10,7 +10,7 @@ static fedoseev::Shape** allocateShapes(size_t count)
   {
     return nullptr;
   }
-  void* memory = std::malloc(count * sizeof(fedoseev::Shape*));
+  void* const memory = std::malloc(count * sizeof(fedoseev::Shape*));
   if (!memory)
   {
     throw std::bad_alloc();
