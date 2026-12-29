@@ -7,48 +7,54 @@ namespace fedoseev
   {
     int k = 1;
     size_t top = 0;
-    size_t bottom = rows - 1;
+    size_t bottom = rows;
     size_t left = 0;
-    size_t right = cols - 1;
-    while (top <= bottom && left <= right)
+    size_t right = cols;
+    while (top < bottom && left < right)
     {
       for (size_t i = bottom; i > top; --i)
       {
-        matrix[i * cols + left] -= k;
+        matrix[(i - 1) * cols + left] -= k;
         ++k;
       }
       ++left;
-      for (size_t i = left; i <= right; ++i)
+      for (size_t i = left; i < right; ++i)
       {
         matrix[top * cols + i] -= k;
         ++k;
       }
       ++top;
-      if (top <= bottom)
+      if (left < right)
       {
-        for (size_t i = top; i <= bottom; ++i)
+        for (size_t i = top; i < bottom; ++i)
         {
-          matrix[i * cols + right] -= k;
+          matrix[i * cols + right - 1] -= k;
           ++k;
         }
         --right;
       }
-      if (left <= right)
+      if (top < bottom)
       {
         for (size_t i = right; i > left; --i)
         {
-          matrix[cols * bottom + i] -= k;
+          matrix[(bottom - 1) * cols + i - 1] -= k;
           ++k;
         }
         --bottom;
       }
     }
   }
+
   bool checkLowerTriangular(const int* matrix, size_t rows, size_t cols)
   {
-    for (size_t i = 0; i < rows; ++i)
+    const size_t size = rows < cols ? rows : cols;
+    if (size == 0)
     {
-      for (size_t j = i + 1; j < cols; ++j)
+      return false;
+    }
+    for (size_t i = 0; i < size; ++i)
+    {
+      for (size_t j = i + 1; j < size; ++j)
       {
         if (matrix[i * cols + j] != 0)
         {
@@ -75,19 +81,16 @@ int main(int argc, char* argv[])
     return 1;
   }
 
-  long num = 0;
-  try
+  char* end = nullptr;
+  const long num = std::strtol(argv[1], &end, 10);
+  if (end == argv[1] || *end != '\0')
   {
-    num = std::strtol(argv[1], nullptr, 10);
-    if (num > 2 || num < 1)
-    {
-      std::cerr << "First parameter is out of range\n";
-      return 1;
-    }
+    std::cerr << "First parameter is not a number\n";
+    return 1;
   }
-  catch (...)
+  if (num < 1 || num > 2)
   {
-    std::cerr << "First parametr is not a number\n";
+    std::cerr << "First parameter is out of range\n";
     return 1;
   }
   std::ifstream fin(argv[2]);
@@ -105,17 +108,6 @@ int main(int argc, char* argv[])
     std::cerr << "Cannot read file\n";
     return 2;
   }
-  if (rows == 0 || cols == 0)
-  {
-    std::ofstream fout(argv[3]);
-    if (!fout.is_open())
-    {
-      std::cerr << "Cannot open output file\n";
-      return 2;
-    }
-    fout << "0 0\n";
-    return 0;
-  }
 
   int* matrix = nullptr;
   int* dynamic = nullptr;
@@ -131,7 +123,15 @@ int main(int argc, char* argv[])
   }
   else
   {
-    matrix = new int[rows * cols];
+    try
+    {
+      matrix = new int[rows * cols];
+    }
+    catch (const std::bad_alloc&)
+    {
+      std::cerr << "Cannot allocate memory\n";
+      return 2;
+    }
     dynamic = matrix;
   }
 
@@ -162,20 +162,13 @@ int main(int argc, char* argv[])
     return 2;
   }
 
-  fout << rows << " " << cols << " ";
-  std::cout << std::boolalpha;
-  std::cout << is_lower << "\n";
-  std::cout << std::noboolalpha;
-
-  std::cout << matrix[0];
-  fout << matrix[0];
-  for (size_t i = 1; i < rows * cols; ++i)
+  fout << std::boolalpha << is_lower << "\n";
+  fout << rows << " " << cols;
+  for (size_t i = 0; i < rows * cols; ++i)
   {
     fout << " " << matrix[i];
-    std::cout << " " << matrix[i];
   }
   fout << "\n";
-  std::cout << "\n";
   fout.close();
   delete[] dynamic;
 }
