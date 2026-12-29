@@ -1,21 +1,22 @@
 #ifndef EQUAL_SEQUENCE_COUNTER_HPP
 #define EQUAL_SEQUENCE_COUNTER_HPP
 
-#include <cstddef>
+#include "iseq-property.hpp"
 
 namespace fedoseev
 {
-  class EqualSequenceCounter
+  class EqualSequenceCounter: public ISeqProperty
   {
   public:
     EqualSequenceCounter();
-    void operator()(int next);
-    size_t operator()() const;
 
   private:
     int previous_;
     size_t count_;
     size_t result_;
+
+    void next(int value) override;
+    size_t result() const override;
   };
 }
 

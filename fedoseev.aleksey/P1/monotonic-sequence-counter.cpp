@@ -6,9 +6,9 @@ fedoseev::MonotonicSequenceCounter::MonotonicSequenceCounter():
   result_(0)
 {}
 
-void fedoseev::MonotonicSequenceCounter::operator()(int next)
+void fedoseev::MonotonicSequenceCounter::next(int value)
 {
-  if (count_ != 0 && next >= previous_)
+  if (count_ != 0 && value >= previous_)
   {
     ++count_;
   }
@@ -20,10 +20,10 @@ void fedoseev::MonotonicSequenceCounter::operator()(int next)
   {
     result_ = count_;
   }
-  previous_ = next;
+  previous_ = value;
 }
 
-size_t fedoseev::MonotonicSequenceCounter::operator()() const
+size_t fedoseev::MonotonicSequenceCounter::result() const
 {
   return result_;
 }

@@ -8,11 +8,15 @@ int main()
   fedoseev::EqualSequenceCounter equal;
   fedoseev::MonotonicSequenceCounter monotonic;
 
+  fedoseev::ISeqProperty* props[2] = {&equal, &monotonic};
+
   int element = 0;
   while (std::cin >> element && element != 0)
   {
-    equal(element);
-    monotonic(element);
+    for (size_t i = 0; i < 2; ++i)
+    {
+      (*props[i])(element);
+    }
   }
 
   if (!std::cin)
