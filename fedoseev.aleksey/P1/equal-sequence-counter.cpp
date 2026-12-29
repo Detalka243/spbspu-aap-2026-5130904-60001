@@ -6,9 +6,9 @@ fedoseev::EqualSequenceCounter::EqualSequenceCounter():
   result_(0)
 {}
 
-void fedoseev::EqualSequenceCounter::operator()(int next)
+void fedoseev::EqualSequenceCounter::next(int value)
 {
-  if (count_ != 0 && previous_ == next)
+  if (count_ != 0 && previous_ == value)
   {
     ++count_;
   }
@@ -20,10 +20,10 @@ void fedoseev::EqualSequenceCounter::operator()(int next)
   {
     result_ = count_;
   }
-  previous_ = next;
+  previous_ = value;
 }
 
-size_t fedoseev::EqualSequenceCounter::operator()() const
+size_t fedoseev::EqualSequenceCounter::result() const
 {
   return result_;
 }
