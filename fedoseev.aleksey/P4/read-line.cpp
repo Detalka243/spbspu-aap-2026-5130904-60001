@@ -24,7 +24,7 @@ std::istream& fedoseev::readLine(std::istream& input, AsciiString& str)
   return input;
 }
 
-std::istream& fedoseev::readLine(std::istream& input, AsciiString*& words, size_t& count, bool (*isDelimiter)(char))
+std::istream& fedoseev::readLine(std::istream& input, AsciiString*& words, size_t& count, bool *isDelimiter(char))
 {
   AsciiString word;
   bool extracted = false;
