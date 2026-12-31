@@ -1,97 +1,30 @@
 #include <iostream>
 
+#include "equal-sequence-counter.hpp"
+#include "monotonic-sequence-counter.hpp"
+
 int main()
 {
-  int a = 1;
-  int tmp = 0;
+  fedoseev::EqualSequenceCounter equal;
+  fedoseev::MonotonicSequenceCounter monotonic;
 
-  int count_eql = 1;
-  int result_eql = -1;
-  int count_mon = 1;
-  int result_mon = -1;
+  fedoseev::ISeqProperty* props[2] = {&equal, &monotonic};
 
-  bool first = true;
-
-  while (std::cin >> a)
+  int element = 0;
+  while (std::cin >> element && element != 0)
   {
-    if (a == 0)
+    for (size_t i = 0; i < 2; ++i)
     {
-      break;
+      (*props[i])(element);
     }
-
-    if (first)
-    {
-      count_eql = 1;
-      result_eql = 1;
-    }
-    else
-    {
-      if (tmp == a)
-      {
-        count_eql++;
-        if (count_eql > result_eql)
-        {
-          result_eql = count_eql;
-        }
-      }
-      else
-      {
-        count_eql = 1;
-      }
-    }
-
-    if (first)
-    {
-      count_mon = 1;
-      result_mon = 1;
-    }
-    else
-    {
-      if (a >= tmp)
-      {
-        ++count_mon;
-        if (count_mon > result_mon)
-        {
-          result_mon = count_mon;
-        }
-      }
-      else
-      {
-        count_mon = 1;
-      }
-    }
-    tmp = a;
-    first = false;
   }
-  if (std::cin.fail() && !std::cin.eof())
+
+  if (!std::cin)
   {
-    std::cerr << "Bad input " << "\n";
+    std::cerr << "Bad input\n";
     return 1;
   }
 
-  bool error = false;
-  if (result_eql != -1)
-  {
-    std::cout << "Result EQL-SEQ: " << result_eql << "\n";
-  }
-  else
-  {
-    std::cerr << "Bad input" << "\n";
-    error = true;
-  }
-
-  if (result_mon != -1)
-  {
-    std::cout << "Result MON-INC: " << result_mon << "\n";
-  }
-  else
-  {
-    std::cerr << "Bad input" << "\n";
-    error = true;
-  }
-
-  if (error)
-  {
-    return 2;
-  }
+  std::cout << "Result EQL-SEQ: " << equal() << "\n";
+  std::cout << "Result MON-INC: " << monotonic() << "\n";
 }
