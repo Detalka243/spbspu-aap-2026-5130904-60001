@@ -8,8 +8,7 @@
 namespace fedoseev
 {
   std::istream& readLine(std::istream& input, AsciiString& str);
-  std::istream& readLine(std::istream& input, AsciiString*& words, size_t& count,
-      bool (*isDelimiter)(char));
+  std::istream& readLine(std::istream& input, AsciiString*& words, size_t& count, bool (*isDelimiter)(char));
 }
 
 #endif
